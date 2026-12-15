@@ -1,0 +1,1025 @@
+
+/* =========================================
+   1. RESET E VARIÁVEIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Google Sans", sans-serif;
+}
+
+:root {
+    --background: #f4f7f5;
+    --surface: #ffffff;
+
+    --primary: #126b49;
+    --primary-dark: #0b4932;
+    --primary-light: #e9f4ed;
+
+    --text: #14251d;
+    --text-secondary: #87948c;
+
+    --border: #e8eee9;
+
+    --radius: 18px;
+}
+
+/* =========================================
+   2. BODY E FUNDO
+========================================= */
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+
+    color: var(--text);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: hidden;
+
+    position: relative;
+}
+
+.ambient {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ambient-one {
+    width: 400px;
+    height: 400px;
+    background: rgba(28, 135, 88, 0.09);
+    top: 100px;
+    left: -200px;
+}
+
+.ambient-two {
+    width: 350px;
+    height: 350px;
+    background: rgba(100, 170, 125, 0.10);
+    right: -150px;
+    bottom: 50px;
+}
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.topbar {
+    width: 100%;
+    max-width: 1240px;
+
+    margin: 0 auto;
+    padding: 24px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    z-index: 2;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo-h {
+    width: 48px;
+    height: 48px;
+
+    object-fit: cover;
+
+    border-radius: 13px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-name {
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.brand-subtitle {
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.header-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #65756b;
+    font-size: 12px;
+    font-weight: 600;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    padding: 10px 16px;
+}
+
+.status-dot,
+.result-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #27a66c;
+}
+
+/* =========================================
+   4. MAIN E HERO
+========================================= */
+
+main {
+    width: 100%;
+    flex: 1;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 55px 25px 65px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.hero {
+    width: 100%;
+    max-width: 1100px;
+
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+
+    align-items: center;
+    gap: 75px;
+}
+
+/* =========================================
+   5. HERO CONTENT
+========================================= */
+
+.hero-content {
+    padding-bottom: 20px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--primary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 25px;
+}
+
+.eyebrow-line {
+    width: 24px;
+    height: 2px;
+    background: var(--primary);
+}
+
+.hero-content h1 {
+    max-width: 440px;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(35px, 4.5vw, 54px);
+    font-weight: 800;
+
+    line-height: 1.15;
+    letter-spacing: -2.5px;
+
+    color: var(--text);
+}
+
+.hero-content h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero-description {
+    max-width: 370px;
+
+    margin-top: 23px;
+
+    color: #849188;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   6. DECORAÇÃO DO HERO
+========================================= */
+
+.hero-decoration {
+    display: flex;
+    align-items: center;
+    margin-top: 45px;
+}
+
+.decoration-circle {
+    width: 49px;
+    height: 49px;
+
+    margin-right: -9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    box-shadow: 0 5px 15px rgba(20, 50, 35, 0.05);
+}
+
+.decoration-circle span {
+    font-family: "Montserrat", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* =========================================
+   7. CARD DO CONVERSOR
+========================================= */
+
+.converter-card {
+    width: 100%;
+
+    background: var(--surface);
+
+    border: 1px solid rgba(220, 232, 223, 0.9);
+    border-radius: 25px;
+
+    padding: 32px;
+
+    box-shadow:
+        0 25px 70px rgba(26, 66, 44, 0.08),
+        0 3px 10px rgba(26, 66, 44, 0.03);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+.card-label {
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.card-heading h2 {
+    margin-top: 7px;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.invert-coin {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    color: #ffffff;
+}
+
+.invert-coin svg {
+    min-width: 24px;
+    min-height: 24px;
+}
+
+/* =========================================
+   8. FORMULÁRIO
+========================================= */
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin-bottom: 0;
+}
+
+.field-label {
+    color: #69786e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+select,
+input {
+    width: 100%;
+    height: 54px;
+
+    padding: 0 16px;
+
+    background: #f8faf8;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 180ms ease;
+}
+
+select {
+    appearance: none;
+    cursor: pointer;
+
+    padding-right: 42px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23798780' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+input {
+    cursor: text;
+}
+
+input::placeholder {
+    color: #b6c0b9;
+    font-weight: 400;
+}
+
+select:hover,
+input:hover {
+    border-color: #b8d4c2;
+}
+
+select:focus,
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+
+    background: white;
+
+    box-shadow: 0 0 0 4px rgba(18, 107, 73, 0.08);
+}
+
+/* =========================================
+   9. DIVISOR DE CONVERSÃO
+========================================= */
+
+.conversion-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 13px 0;
+}
+
+.conversion-divider > span {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.divider-icon {
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+    border-radius: 50%;
+
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* =========================================
+   10. CAMPO DE VALOR
+========================================= */
+
+.amount-field {
+    margin-top: 22px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+/* =========================================
+   11. BOTÃO
+========================================= */
+
+button {
+    width: 100%;
+    height: 55px;
+
+    margin-top: 24px;
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--primary);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 18px rgba(18, 107, 73, 0.17);
+
+    transition: all 200ms ease;
+}
+
+button svg {
+    width: 19px;
+    height: 19px;
+
+    transition: transform 200ms ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 22px rgba(18, 107, 73, 0.22);
+}
+
+button:hover svg {
+    transform: translateX(1px);
+}
+
+button:active {
+    transform: translateY(0px);
+}
+
+/* =========================================
+   12. RESULTADO
+========================================= */
+
+.result-card {
+    margin-top: 28px;
+    padding: 20px;
+
+    background: #f6f9f6;
+    border: 1px solid #e9f0ea;
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.result-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #748278;
+    font-size: 11px;
+    font-weight: 600;
+
+    padding-bottom: 13px;
+    border-bottom: 1px solid #e7eee8;
+}
+
+.currency-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+}
+
+.flag {
+    width: 47px;
+    height: 47px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 2px solid white;
+
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.08);
+}
+
+.currency-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.currency {
+    color: #859289;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.currency-value {
+    color: var(--text);
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+
+    height: auto;
+    overflow-wrap: anywhere;
+}
+
+.result-arrow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-left: 12px;
+
+    padding: 0;
+}
+
+.vetor-baixo {
+    width: 20px;
+    height: 25px;
+
+    object-fit: contain;
+
+    opacity: 0.65;
+}
+
+/* =========================================
+   13. RODAPÉ DO CARD
+========================================= */
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 22px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border);
+
+    color: #a0aaa3;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+footer {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 20px 25px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #9aa69e;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   15. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    main {
+        padding-top: 35px;
+    }
+
+    .hero {
+        max-width: 600px;
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-content {
+        text-align: center;
+        padding-bottom: 0;
+    }
+
+    .eyebrow {
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+    .hero-description {
+        margin: 18px auto 0;
+    }
+
+    .hero-decoration {
+        justify-content: center;
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 18px 20px;
+    }
+
+    .logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-name {
+        font-size: 12px;
+    }
+
+    .header-label {
+        font-size: 10px;
+        padding: 9px 11px;
+    }
+
+    main {
+        padding: 35px 16px 45px;
+    }
+
+    .hero {
+        gap: 32px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .hero-decoration {
+        margin-top: 22px;
+    }
+
+    .decoration-circle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .converter-card {
+        padding: 24px 19px;
+        border-radius: 20px;
+    }
+
+    .card-heading h2 {
+        font-size: 19px;
+    }
+
+    .result-card {
+        padding: 17px;
+    }
+
+    .currency-value {
+        font-size: 18px;
+    }
+
+    footer {
+        padding: 18px 20px;
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .header-label {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 31px;
+    }
+
+    .converter-card {
+        padding: 22px 15px;
+    }
+
+    .currency-value {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   16. ACESSIBILIDADE
+========================================= */
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.brand:focus-visible {
+    outline: 3px solid rgba(18, 107, 73, 0.3);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   MODO CLARO E ESCURO
+========================================= */
+
+/* Transição entre temas */
+
+body,
+.converter-card,
+.result-card,
+select,
+input,
+.header-label,
+.invert-coin,
+.decoration-circle {
+    transition:
+        background-color 250ms ease,
+        color 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+/* Botão de alternância */
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 14px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+
+    cursor: pointer;
+
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.theme-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.theme-icon {
+    font-size: 16px;
+}
+
+.theme-switch {
+    width: 32px;
+    height: 18px;
+
+    background: #cbd5ce;
+    border-radius: 20px;
+
+    position: relative;
+    transition: 200ms;
+}
+
+.theme-switch::after {
+    content: "";
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    top: 3px;
+    left: 3px;
+
+    background: white;
+    border-radius: 50%;
+
+    transition: 200ms;
+}
+
+.theme-toggle input:checked ~ .theme-switch {
+    background: var(--primary);
+}
+
+.theme-toggle input:checked ~ .theme-switch::after {
+    transform: translateX(14px);
+}
+
+.theme-toggle:focus-within {
+    outline: 3px solid rgba(18, 107, 73, 0.2);
+}
+
+/* =========================================
+   TEMA ESCURO
+========================================= */
+
+body:has(#theme-toggle:checked) {
+    --background: #101a15;
+    --surface: #1b2921;
+
+    --primary: #35a875;
+    --primary-dark: #237c55;
+    --primary-light: #243e30;
+
+    --text: #edf5ef;
+    --text-secondary: #9ba99f;
+
+    --border: #304137;
+
+    background: #101a15;
+}
+
+/* Textos */
+
+body:has(#theme-toggle:checked) .hero-content h1 {
+    color: var(--text);
+}
+
+body:has(#theme-toggle:checked) .hero-description,
+body:has(#theme-toggle:checked) .field-label,
+body:has(#theme-toggle:checked) label {
+    color: #a8b8ad;
+}
+
+/* Card */
+
+body:has(#theme-toggle:checked) .converter-card {
+    background: #1b2921;
+    border-color: #304137;
+
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+body:has(#theme-toggle:checked) .card-heading h2 {
+    color: #edf5ef;
+}
+
+/* Campos */
+
+body:has(#theme-toggle:checked) select,
+body:has(#theme-toggle:checked) input {
+    background-color: #24352a;
+    border-color: #3b5042;
+    color: #edf5ef;
+}
+
+body:has(#theme-toggle:checked) select:hover,
+body:has(#theme-toggle:checked) input:hover {
+    border-color: #35a875;
+}
+
+/* Resultado */
+
+body:has(#theme-toggle:checked) .result-card {
+    background: #24352a;
+    border-color: #354c3d;
+}
+
+body:has(#theme-toggle:checked) .result-heading {
+    color: #a8b8ad;
+    border-color: #354c3d;
+}
+
+body:has(#theme-toggle:checked) .currency {
+    color: #a8b8ad;
+}
+
+body:has(#theme-toggle:checked) .currency-value {
+    color: #edf5ef;
+}
+
+/* Elementos auxiliares */
+
+body:has(#theme-toggle:checked) .header-label {
+    background: #1b2921;
+    border-color: #304137;
+    color: #c2d2c6;
+}
+
+body:has(#theme-toggle:checked) .invert-coin,
+body:has(#theme-toggle:checked) .decoration-circle {
+    background: #243e30;
+    border-color: #354c3d;
+    color: #65d69e;
+}
+
+body:has(#theme-toggle:checked) .card-bottom {
+    border-color: #304137;
+    color: #9ba99f;
+}
+
+body:has(#theme-toggle:checked) .theme-toggle {
+    background: #1b2921;
+    border-color: #304137;
+    color: #edf5ef;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        padding: 9px 11px;
+        gap: 6px;
+    }
+
+    .theme-text {
+        display: none;
+    }
+}
+
+/* Logo no modo claro */
+.logo-h {
+    filter: none;
+    transition: filter 250ms ease;
+}
+
+/* Logo no modo escuro */
+body:has(#theme-toggle:checked) .logo-h {
+    filter: invert(1);
+}

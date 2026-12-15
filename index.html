@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f4f7f5">
+    <meta name="description" content="Hamada Converter - Conversor de moedas simples e intuitivo.">
+
+    <title>Hamada Converter | Conversor de Moedas</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="./cachorro.js" defer></script>
+
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-trans-branco.png">
+
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+
+        <a href="#" class="brand">
+            <img src="./assets/logo1.png" alt="Hamada Converter" class="logo-h">
+            <div class="brand-text">
+                <span class="brand-name">HAMADA</span>
+                <span class="brand-subtitle">CONVERTER</span>
+            </div>
+        </a>
+
+        <div class="header-label">
+            <span class="status-dot"></span>
+            Conversor de moedas
+        </div>
+
+        <label class="theme-toggle" for="theme-toggle">
+            <input type="checkbox" id="theme-toggle">
+            <span class="theme-icon">☀</span>
+            <span class="theme-text">Modo escuro</span>
+            <span class="theme-switch"></span>
+        </label>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    HAMADA CONVERTER
+                </span>
+
+                <h1>
+                    Seu dinheiro,
+                    <span>sem fronteiras.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Converta moedas de maneira simples e intuitiva.
+                    Escolha as moedas, informe o valor e faça sua conversão.
+                </p>
+
+                <div class="hero-decoration">
+                    <div class="decoration-circle">
+                        <span>¥</span>
+                    </div>
+
+                    <div class="decoration-circle">
+                        <span>€</span>
+                    </div>
+
+                    <div class="decoration-circle">
+                        <span>$</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="converter-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="card-label">CONVERSOR</span>
+                        <h2>Converter moedas</h2>
+                    </div>
+
+                    <button class="invert-coin" type="button" aria-label="Inverter moedas">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M7 7H17L14 4M17 7L14 10" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M17 17H7L10 20M7 17L10 14" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="form-container">
+
+                    <label>
+                        <span class="field-label">Moeda de origem</span>
+
+                        <select class="currency-select-to-convert">
+                            <option value="real">R$ Real Brasileiro</option>
+                            <option value="dolar">U$ Dólar Americano</option>
+                            <option value="euro">€ Euro</option>
+                            <option value="iene">¥ Iene</option>
+                        </select>
+                    </label>
+
+                    <div class="conversion-divider">
+                        <span></span>
+                        <div class="divider-icon">↓</div>
+                        <span></span>
+                    </div>
+
+                    <label>
+                        <span class="field-label">Moeda de destino</span>
+
+                        <select class="currency-select-converted">
+                            <option value="dolar">U$ Dólar Americano</option>
+                            <option value="euro">€ Euro</option>
+                            <option value="real">R$ Real Brasileiro</option>
+                            <option value="iene">¥ Iene</option>
+                        </select>
+                    </label>
+
+                    <label class="amount-field">
+                        <span class="field-label">Valor para converter</span>
+
+                        <div class="input-wrapper">
+                            <input type="number" name="valor" id="valorAserConvertido" class="valorConverter"
+                                placeholder="0,00">
+                        </div>
+                    </label>
+
+                    <button class="convert-button">
+                        <span>Converter agora</span>
+
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+
+                </div>
+
+                <section class="result-card">
+
+                    <div class="result-heading">
+                        <span class="result-indicator"></span>
+                        Resultado da conversão
+                    </div>
+
+                    <div class="currency-box">
+
+                        <img src="./assets/brasil.png" alt="Moeda de origem" class="flag" id="currency-flag-to-convert">
+
+                        <div class="currency-info">
+                            <p class="currency" id="currency-text-to-convert">
+                                Real
+                            </p>
+
+                            <p class="currency-value" id="toConvert">
+                                
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="result-arrow">
+                        <img src="./assets/Vector.png" alt="Direção da conversão" class="vetor-baixo">
+                    </div>
+
+                    <div class="currency-box converted-box">
+
+                        <img src="./assets/usa.png" alt="Moeda convertida" class="flag" id="currency-flag-converted">
+
+                        <div class="currency-info">
+                            <p class="currency" id="currency-text-converted">
+                                Dólar Americano
+                            </p>
+
+                            <p class="currency-value" id="converted">
+                                
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div class="card-bottom">
+                    <span>HAMADA CONVERTER</span>
+                    <span>© 2026</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <span>HAMADA CONVERTER</span>
+        <span>Simples. Intuitivo. Funcional.</span>
+    </footer>
+
+</body>
+
+</html>
