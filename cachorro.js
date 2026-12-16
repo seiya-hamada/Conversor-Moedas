@@ -159,4 +159,4 @@ convertButton.addEventListener("click", convertValues)
 invertCoinButton.addEventListener("click", invertCoins)
 
 // Atualiza a demonstração ao abrir o site
-updateResult(100)
+updateResult(1)
